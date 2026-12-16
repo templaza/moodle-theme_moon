@@ -21,35 +21,47 @@
  * @package   theme_moon
  * @author    Moon Framework Team https://moonframe.work
  * @copyright Copyright (C) 2026 MoonFrame.work.
- * @license https://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3 or Later
+ * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 // phpcs:ignore moodle.Files.MoodleInternal.MoodleInternalNotNeeded
 defined('MOODLE_INTERNAL') || die();
 
-use local_moon\library\helper\utilities;
+use local_moon\library\features;
 use local_moon\library\helper\media;
+use local_moon\library\helper\scss;
+
+/**
+ * Page initialisation (Moodle calls theme_moon_page_init for every page).
+ *
+ * The shared behaviour comes from the Moon Kit page features: Boost loader, admin layout for management
+ * pages, Edit mode switch in the header, user menu email, primary menu fixes, light/dark switch in the
+ * mobile menu, blog page size, blog entry page and event detail menu. Guests keep Moodle's "Log in"
+ * label, so the "signin_label" feature is not used.
+ *
+ * @param moodle_page $page
+ */
+function theme_moon_page_init(moodle_page $page) {
+    features::page_init($page, array_diff(features::ALL, [features::SIGNIN_LABEL]));
+}
 
 /**
  * Returns the SCSS content used by the moon theme.
+ *
+ * Moon variables (light values), the theme's design tokens, the Moon styles, the utilities for the running
+ * Moodle branch and the Moon Kit come from local_moon; the theme only adds its own styles.
  *
  * @param theme_config $theme
  * @return string
  */
 function theme_moon_get_main_scss_content($theme) {
     global $CFG;
-    $scss = utilities::get_moon_scss_variables();
-    $scss .= file_get_contents($CFG->dirroot . '/theme/moon/scss/style.scss');
 
-    $version = $CFG->branch;
-    if(isset($version)){
-        if ($version >= 500) {
-            $scss .= '@import "utility";';
-        }else{
-            $scss .= '@import "utility4x";';
-        }
-    }
+    $tokens = file_get_contents($CFG->dirroot . '/theme/moon/scss/_tokens.scss');
+    $content = scss::get_main_scss($theme, $tokens);
+    $content .= file_get_contents($CFG->dirroot . '/theme/moon/scss/style.scss');
 
-    return $scss;
+    return $content;
 }
 
 /**
