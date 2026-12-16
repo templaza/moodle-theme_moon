@@ -33,9 +33,12 @@ Moon is a simple theme for the Moon Framework, designed for Moodle LMS.
 * Cursor Effects
 
 ## Requirements
-* Moodle: 4.x, 5.x
-* PHP : 8.2+
-* Moon Framework: 1.0.5 or higher
+* Moodle: 4.3 or higher (tested on 5.x)
+* PHP: 8.1+
+* Moon Framework (`local_moon`): 1.0.16 or higher
+
+Theme Moon is built on Boost. Its styles, layouts, renderers and page features come from the Moon Framework
+(Moon Kit), so the theme itself only holds its design tokens, Moon layouts and presets.
 
 ## Installation
 1. Download and install the Moon Framework (`local_moon.zip`) from the [Moon Framework releases page](https://github.com/templaza/moodle-local_moon/releases/latest).

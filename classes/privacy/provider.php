@@ -21,7 +21,7 @@
  * @package   theme_moon
  * @author    Moon Framework Team https://moonframe.work
  * @copyright Copyright (C) 2026 MoonFrame.work.
- * @license https://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3 or Later
+ * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace theme_moon\privacy;

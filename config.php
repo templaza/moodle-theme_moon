@@ -21,8 +21,9 @@
  * @package   theme_moon
  * @author    Moon Framework Team https://moonframe.work
  * @copyright Copyright (C) 2026 MoonFrame.work.
- * @license https://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3 or Later
+ * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 defined('MOODLE_INTERNAL') || die();
 use local_moon\library\helper\utilities;
 global $CFG;
@@ -34,6 +35,8 @@ $THEME->enable_dock = false;
 $THEME->yuicssmodules = [];
 $THEME->requiredblocks = '';
 $THEME->addblockposition = BLOCK_ADDBLOCK_POSITION_FLATNAV;
+// Course and blog renderers of the Moon Kit (classes/output/core/course_renderer.php, renderers.php).
+$THEME->rendererfactory = 'theme_overridden_renderer_factory';
 $THEME->scss = function ($theme) {
     return theme_moon_get_main_scss_content($theme);
 };

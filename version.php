@@ -21,15 +21,16 @@
  * @package   theme_moon
  * @author    Moon Framework Team https://moonframe.work
  * @copyright Copyright (C) 2026 MoonFrame.work.
- * @license https://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3 or Later
+ * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_moon';
-$plugin->version   = 2026110601;
-$plugin->requires  = 2022041900;
+$plugin->version   = 2026121600;
+$plugin->requires  = 2023100900;
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->release   = '1.0.5';
 $plugin->dependencies = [
-    'local_moon' => 2026081800,
+    'local_moon' => 2026121600,
 ];

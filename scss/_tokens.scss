@@ -1,0 +1,11 @@
+// Moon design tokens for the Moon Kit (see local/moon/scss/kit/_tokens.scss for the full list
+// and https://docs.moonframe.work/moon-kit/design-tokens).
+// Read before Bootstrap, Moon and the kit by \local_moon\library\helper\scss::get_main_scss().
+// Plain values only: Bootstrap variables are not defined yet at this point.
+//
+// Moon is the base theme of the framework, so it keeps the kit defaults: the brand colour follows the
+// "Primary" colour of the Moon theme options ($primary) and every other token is derived from it.
+// Set a token here only to change the look of Moon itself, e.g.:
+//
+// $moon-brand: #7383f8;
+// $moon-radius: 12px;

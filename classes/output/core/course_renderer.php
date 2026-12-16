@@ -16,21 +16,23 @@
 //
 
 /**
- * Core renderer overrides for theme_moon.
+ * Course renderer of theme_moon.
  *
  * @package   theme_moon
  * @author    Moon Framework Team https://moonframe.work
  * @copyright Copyright (C) 2026 MoonFrame.work.
- * @license https://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3 or Later
+ * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace theme_moon\output;
-
-// phpcs:ignore moodle.Files.MoodleInternal.MoodleInternalNotNeeded
-defined('MOODLE_INTERNAL') || die();
+namespace theme_moon\output\core;
 
 /**
- * Theme-specific core renderer.
+ * Course renderer of Moon: the Moon Kit course list (course cards, category bars with counts,
+ * flat list for a chosen category) comes from local_moon.
+ *
+ * @package   theme_moon
+ * @copyright Copyright (C) 2026 MoonFrame.work.
+ * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class core_renderer extends \theme_boost\output\core_renderer {
+class course_renderer extends \local_moon\output\course_renderer {
 }
