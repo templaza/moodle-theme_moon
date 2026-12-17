@@ -1,3 +1,256 @@
 // Moon – theme styles on top of the Moon Kit.
 // The Moon base styles (components, elements, utilities) and the Moon Kit (Moodle UI, course card, user menu,
 // blog, events, content blocks) come from local/moon/scss; add here only what is specific to this theme.
+
+// Header and footer in the Moon FX style of the front page (night blue, brand gradient). The Layout Builder
+// sections carry the classes: Topbar Section "moon-fx-topbar", Header Section "moon-fx-header",
+// Footer Section "moon-fx-footer"; the footer sublayout uses "moon-fx-footer__top" and "moon-fx-footer__bottom".
+
+// Topbar.
+.moon-fx-topbar {
+    background: $moon-fx-night !important;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    color: rgba(255, 255, 255, .7);
+    font-size: .875rem;
+
+    .moon-section,
+    .topbar {
+        background: transparent !important;
+    }
+    a,
+    i,
+    .fa,
+    [class*="fa-"] {
+        color: rgba(255, 255, 255, .72) !important;
+        transition: color .2s ease;
+    }
+    a:hover,
+    a:focus-visible,
+    a:hover i {
+        color: #fff !important;
+    }
+    .block,
+    .card {
+        background: transparent;
+        border: 0;
+    }
+}
+
+// Header.
+.moon-fx-header {
+    position: relative;
+    z-index: 10;
+    background: rgba(255, 255, 255, .9) !important;
+    border-bottom: 1px solid $moon-border;
+    backdrop-filter: saturate(160%) blur(14px);
+
+    .site-title {
+        font-weight: 800;
+        letter-spacing: -.03em;
+        color: $moon-heading;
+    }
+    .site-tagline {
+        color: $moon-muted;
+    }
+    .primary-navigation .nav-link {
+        position: relative;
+        font-weight: 600;
+        color: $moon-heading !important;
+        transition: color .2s ease;
+
+        &::after {
+            content: "";
+            position: absolute;
+            right: .75rem;
+            bottom: .1rem;
+            left: .75rem;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--moon-fx-gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+        }
+        &:hover::after,
+        &:focus-visible::after,
+        &.active::after {
+            transform: scaleX(1);
+        }
+        &.active {
+            color: $moon-fx-2 !important;
+        }
+    }
+    // "Log in" as a gradient pill button.
+    .usermenu .login a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 42px;
+        padding: 0 1.25rem;
+        border-radius: 999px;
+        font-weight: 600;
+        color: #fff !important;
+        text-decoration: none;
+        background: var(--moon-fx-gradient);
+        background-size: 160% auto;
+        box-shadow: 0 8px 22px -10px rgba($moon-fx-2, .7);
+        transition: background-position .5s ease, transform .3s ease, box-shadow .3s ease;
+
+        &:hover,
+        &:focus-visible {
+            background-position: 100% center;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 28px -10px rgba($moon-fx-2, .85);
+        }
+    }
+    .usermenu .login {
+        color: $moon-muted;
+    }
+}
+#moon-header.sticky-header-active .header-wrap {
+    background: rgba(255, 255, 255, .88);
+    backdrop-filter: saturate(160%) blur(14px);
+    box-shadow: 0 12px 30px -20px rgba($moon-heading, .35);
+}
+html[data-bs-theme="dark"] {
+    .moon-fx-header {
+        background: rgba($moon-dark-bg, .88) !important;
+        border-bottom-color: $moon-dark-border;
+
+        .site-title,
+        .primary-navigation .nav-link {
+            color: #fff !important;
+        }
+        .site-tagline {
+            color: $moon-dark-muted;
+        }
+        .primary-navigation .nav-link.active {
+            color: mix(#fff, $moon-fx-2, 35%) !important;
+        }
+    }
+    #moon-header.sticky-header-active .header-wrap {
+        background: rgba($moon-dark-bg, .88);
+        box-shadow: 0 12px 30px -20px rgba(0, 0, 0, .8);
+    }
+}
+
+// Footer.
+.moon-fx-footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(72px, 8vw, 104px) 0 0 !important;
+    color: rgba(255, 255, 255, .66);
+    background: $moon-fx-night !important;
+
+    // Soft aurora glows and a gradient line at the top.
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+            radial-gradient(40% 60% at 0% 0%, rgba($moon-fx-1, .22), transparent 70%),
+            radial-gradient(35% 55% at 100% 100%, rgba($moon-fx-3, .16), transparent 70%);
+        pointer-events: none;
+    }
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba($moon-fx-1, .8), rgba($moon-fx-2, .8), rgba($moon-fx-3, .8), transparent);
+    }
+    .moon-section {
+        background: transparent !important;
+    }
+    h1, h2, h3, h4, h5, h6,
+    .heading {
+        color: #fff !important;
+    }
+    h3,
+    .moon-text h3 {
+        margin-bottom: 1.25rem;
+        font-size: .8125rem;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+    }
+    .moon-fx-footer__brand h3 {
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -.03em;
+        text-transform: none;
+    }
+    p,
+    li,
+    .list-unstyled,
+    i {
+        color: rgba(255, 255, 255, .66) !important;
+    }
+    a {
+        color: rgba(255, 255, 255, .72) !important;
+        text-decoration: none;
+        transition: color .2s ease, transform .2s ease;
+
+        &:hover,
+        &:focus-visible {
+            color: #fff !important;
+        }
+    }
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .moon-fx-footer__links li {
+        margin-bottom: .7rem;
+
+        a {
+            display: inline-block;
+        }
+        a:hover {
+            transform: translateX(4px);
+        }
+    }
+    // Social icons as round glass buttons.
+    .moon-icons a,
+    .moon-icon a {
+        display: inline-grid;
+        place-items: center;
+        width: 42px !important;
+        height: 42px !important;
+        margin-right: .5rem !important;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .06);
+        border: 1px solid rgba(255, 255, 255, .12);
+        transition: background .3s ease, border-color .3s ease, transform .3s ease;
+
+        &:hover {
+            transform: translateY(-3px);
+            border-color: transparent;
+            background: var(--moon-fx-gradient);
+        }
+        i {
+            margin: 0 !important;
+            font-size: 1rem !important;
+            color: #fff !important;
+        }
+    }
+}
+.moon-fx-footer__top {
+    padding-bottom: clamp(48px, 6vw, 72px) !important;
+}
+.moon-fx-footer__bottom {
+    padding: 1.5rem 0 !important;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+    font-size: .875rem;
+
+    p {
+        margin: 0;
+    }
+}
+html[data-bs-theme="dark"] .moon-fx-footer {
+    background: $moon-dark-footer !important;
+}
