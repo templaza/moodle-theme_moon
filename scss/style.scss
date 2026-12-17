@@ -138,7 +138,10 @@ html[data-bs-theme="dark"] {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding: clamp(72px, 8vw, 104px) 0 0;
+    padding: 72px 0 0;
+    @include media-breakpoint-up(lg) {
+        padding-top: 104px;
+    }
     color: rgba(255, 255, 255, .66);
     background: $moon-fx-night;
 
@@ -253,7 +256,10 @@ html[data-bs-theme="dark"] {
     }
 }
 .moon-fx-footer__top:not(#moon-fx) {
-    padding-bottom: clamp(48px, 6vw, 72px);
+    padding-bottom: 48px;
+    @include media-breakpoint-up(lg) {
+        padding-bottom: 72px;
+    }
 }
 .moon-fx-footer__bottom:not(#moon-fx) {
     padding: 1.5rem 0;
