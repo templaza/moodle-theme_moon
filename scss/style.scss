@@ -7,27 +7,27 @@
 // Footer Section "moon-fx-footer"; the footer sublayout uses "moon-fx-footer__top" and "moon-fx-footer__bottom".
 
 // Topbar.
-.moon-fx-topbar {
-    background: $moon-fx-night !important;
+.moon-fx-topbar:not(#moon-fx) {
+    background: $moon-fx-night;
     border-bottom: 1px solid rgba(255, 255, 255, .08);
     color: rgba(255, 255, 255, .7);
     font-size: .875rem;
 
     .moon-section,
     .topbar {
-        background: transparent !important;
+        background: transparent;
     }
     a,
     i,
     .fa,
     [class*="fa-"] {
-        color: rgba(255, 255, 255, .72) !important;
+        color: rgba(255, 255, 255, .72);
         transition: color .2s ease;
     }
     a:hover,
     a:focus-visible,
     a:hover i {
-        color: #fff !important;
+        color: #fff;
     }
     .block,
     .card {
@@ -37,10 +37,10 @@
 }
 
 // Header.
-.moon-fx-header {
+.moon-fx-header:not(#moon-fx) {
     position: relative;
     z-index: 10;
-    background: rgba(255, 255, 255, .9) !important;
+    background: rgba(255, 255, 255, .9);
     border-bottom: 1px solid $moon-border;
     backdrop-filter: saturate(160%) blur(14px);
 
@@ -55,7 +55,7 @@
     .primary-navigation .nav-link {
         position: relative;
         font-weight: 600;
-        color: $moon-heading !important;
+        color: $moon-heading;
         transition: color .2s ease;
 
         &::after {
@@ -77,7 +77,7 @@
             transform: scaleX(1);
         }
         &.active {
-            color: $moon-fx-2 !important;
+            color: $moon-fx-2;
         }
     }
     // "Log in" as a gradient pill button.
@@ -88,7 +88,7 @@
         padding: 0 1.25rem;
         border-radius: 999px;
         font-weight: 600;
-        color: #fff !important;
+        color: #fff;
         text-decoration: none;
         background: var(--moon-fx-gradient);
         background-size: 160% auto;
@@ -106,41 +106,41 @@
         color: $moon-muted;
     }
 }
-#moon-header.sticky-header-active .header-wrap {
+#moon-header.sticky-header-active .header-wrap:not(#moon-fx) {
     background: rgba(255, 255, 255, .88);
     backdrop-filter: saturate(160%) blur(14px);
     box-shadow: 0 12px 30px -20px rgba($moon-heading, .35);
 }
 html[data-bs-theme="dark"] {
-    .moon-fx-header {
-        background: rgba($moon-dark-bg, .88) !important;
+    .moon-fx-header:not(#moon-fx) {
+        background: rgba($moon-dark-bg, .88);
         border-bottom-color: $moon-dark-border;
 
         .site-title,
         .primary-navigation .nav-link {
-            color: #fff !important;
+            color: #fff;
         }
         .site-tagline {
             color: $moon-dark-muted;
         }
         .primary-navigation .nav-link.active {
-            color: mix(#fff, $moon-fx-2, 35%) !important;
+            color: mix(#fff, $moon-fx-2, 35%);
         }
     }
-    #moon-header.sticky-header-active .header-wrap {
+    #moon-header.sticky-header-active .header-wrap:not(#moon-fx) {
         background: rgba($moon-dark-bg, .88);
         box-shadow: 0 12px 30px -20px rgba(0, 0, 0, .8);
     }
 }
 
 // Footer.
-.moon-fx-footer {
+.moon-fx-footer:not(#moon-fx) {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding: clamp(72px, 8vw, 104px) 0 0 !important;
+    padding: clamp(72px, 8vw, 104px) 0 0;
     color: rgba(255, 255, 255, .66);
-    background: $moon-fx-night !important;
+    background: $moon-fx-night;
 
     // Soft aurora glows and a gradient line at the top.
     &::before {
@@ -160,14 +160,27 @@ html[data-bs-theme="dark"] {
         right: 0;
         left: 0;
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba($moon-fx-1, .8), rgba($moon-fx-2, .8), rgba($moon-fx-3, .8), transparent);
+        background:
+            linear-gradient(
+                90deg,
+                transparent,
+                rgba($moon-fx-1, .8),
+                rgba($moon-fx-2, .8),
+                rgba($moon-fx-3, .8),
+                transparent
+            );
     }
     .moon-section {
-        background: transparent !important;
+        background: transparent;
     }
-    h1, h2, h3, h4, h5, h6,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
     .heading {
-        color: #fff !important;
+        color: #fff;
     }
     h3,
     .moon-text h3 {
@@ -187,16 +200,16 @@ html[data-bs-theme="dark"] {
     li,
     .list-unstyled,
     i {
-        color: rgba(255, 255, 255, .66) !important;
+        color: rgba(255, 255, 255, .66);
     }
     a {
-        color: rgba(255, 255, 255, .72) !important;
+        color: rgba(255, 255, 255, .72);
         text-decoration: none;
         transition: color .2s ease, transform .2s ease;
 
         &:hover,
         &:focus-visible {
-            color: #fff !important;
+            color: #fff;
         }
     }
     ul {
@@ -219,9 +232,9 @@ html[data-bs-theme="dark"] {
     .moon-icon a {
         display: inline-grid;
         place-items: center;
-        width: 42px !important;
-        height: 42px !important;
-        margin-right: .5rem !important;
+        width: 42px;
+        height: 42px;
+        margin-right: .5rem;
         border-radius: 50%;
         background: rgba(255, 255, 255, .06);
         border: 1px solid rgba(255, 255, 255, .12);
@@ -233,17 +246,17 @@ html[data-bs-theme="dark"] {
             background: var(--moon-fx-gradient);
         }
         i {
-            margin: 0 !important;
-            font-size: 1rem !important;
-            color: #fff !important;
+            margin: 0;
+            font-size: 1rem;
+            color: #fff;
         }
     }
 }
-.moon-fx-footer__top {
-    padding-bottom: clamp(48px, 6vw, 72px) !important;
+.moon-fx-footer__top:not(#moon-fx) {
+    padding-bottom: clamp(48px, 6vw, 72px);
 }
-.moon-fx-footer__bottom {
-    padding: 1.5rem 0 !important;
+.moon-fx-footer__bottom:not(#moon-fx) {
+    padding: 1.5rem 0;
     border-top: 1px solid rgba(255, 255, 255, .08);
     font-size: .875rem;
 
@@ -251,6 +264,6 @@ html[data-bs-theme="dark"] {
         margin: 0;
     }
 }
-html[data-bs-theme="dark"] .moon-fx-footer {
-    background: $moon-dark-footer !important;
+html[data-bs-theme="dark"] .moon-fx-footer:not(#moon-fx) {
+    background: $moon-dark-footer;
 }
