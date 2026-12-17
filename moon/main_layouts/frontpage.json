@@ -2508,7 +2508,7 @@
                     },
                     {
                         "name": "customclass",
-                        "value": ""
+                        "value": "d-none"
                     },
                     {
                         "name": "customid",
