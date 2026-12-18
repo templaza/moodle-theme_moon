@@ -2924,7 +2924,7 @@
                     },
                     {
                         "name": "customclass",
-                        "value": "moon-fx-section moon-fx-section--tight"
+                        "value": "moon-fx-section moon-fx-section--tight moon-fx-section--alt"
                     },
                     {
                         "name": "customid",
