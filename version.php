@@ -27,10 +27,10 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_moon';
-$plugin->version   = 2026121800;
+$plugin->version   = 2026122100;
 $plugin->requires  = 2023100900;
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '1.0.8';
+$plugin->release   = '1.0.9';
 $plugin->dependencies = [
-    'local_moon' => 2026121800,
+    'local_moon' => 2026121801,
 ];
